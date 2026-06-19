@@ -4,9 +4,11 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 
-ruta_raiz = Path(__file__).parent.parent.parent.parent
-ruta_env = ruta_raiz / "infra" / ".env"
-load_dotenv(dotenv_path=ruta_env)
+# ruta_raiz = Path(__file__).parent.parent.parent.parent
+# ruta_env = ruta_raiz / "infra" / ".env"
+# load_dotenv(dotenv_path=ruta_env)
+load_dotenv()
+
 
 
 
@@ -26,7 +28,7 @@ class Settings(BaseSettings):
     IDP_MAX_IMAGE_SIZE_MB: int = 10
 
     def get_env_variable(self, variable_name: str) -> str:
-        return os.getenv(variable_name, "")
+        return os.getenv(variable_name, "No existe la variable")
     class Config:
         env_file = ".env"
         case_sensitive = True

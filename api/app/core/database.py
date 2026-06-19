@@ -7,7 +7,7 @@ from app.core.config import settings
 class Base(DeclarativeBase):
     """Clase base para todos los modelos ORM."""
     pass
-
+print("creando engine", settings.get_env_variable("DATABASE_URL"))
 engine = create_async_engine(
     url=settings.get_env_variable("DATABASE_URL"),
     # echo=settings.DB_ECHO,

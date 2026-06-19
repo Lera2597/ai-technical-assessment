@@ -8,10 +8,7 @@ from app.core.middleware import TrackingMiddleware
 
 from app.core.config import settings
 
-print("nombre de la api key",settings.get_env_variable("API_KEY_HEADER_NAME"))
-
 # from app.models.tracking_model import RequestLog
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Crea las tablas de tracking si no existen al arrancar la app.

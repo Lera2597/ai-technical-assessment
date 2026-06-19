@@ -1,0 +1,26 @@
+name: fastapi_postgres
+services:
+  db:
+    image: postgres:17
+    env_file:
+      - .env
+    container_name: db_postgres
+    restart: always
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+  app:
+    build: ../api
+    #command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    container_name: app_fastapi
+    restart: always
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    env_file:
+      - .env
+    
