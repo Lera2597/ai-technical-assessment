@@ -1,0 +1,16 @@
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+pydantic>=2.7.0
+pydantic-settings>=2.2.0
+python-multipart>=0.0.9   # requerido para UploadFile
+
+# ── Motores opcionales (descomenta el que uses) ────────────────────────
+# openai-whisper             # STT local
+# openai                     # STT/TTS via OpenAI API
+# gtts                       # TTS gratuito (Google)
+# boto3                      # STT/TTS/IDP via AWS
+# google-cloud-speech        # STT via Google Cloud
+# google-cloud-texttospeech  # TTS via Google Cloud
+# google-cloud-vision        # IDP via Google Vision
+# azure-cognitiveservices-speech  # STT/TTS via Azure
+# pytesseract                # IDP local con Tesseract
